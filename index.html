@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>German A1 & A2 Sentences — With Pronunciation</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #1a1c2c, #2d2f4e, #181a25);
+            --card-glass: rgba(255, 255, 255, 0.08);
+            --accent: #0ff;
+            --accent2: #ff00ff;
+            --muted: #cbd5e1;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', Roboto, Arial;
+            background: var(--bg-gradient);
+            color: #f8fafc;
+            margin: 0;
+            padding: 24px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        header {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent
+        }
+
+        p.lead {
+            margin: 0;
+            color: var(--muted);
+            font-size: 15px
+        }
+
+        .controls {
+            margin-left: auto;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        button.primary {
+            background: linear-gradient(90deg, rgb(5, 73, 163), rgb(166, 1, 178));
+            color: #000;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            transition: transform .2s
+        }
+
+        button.primary:hover {
+            transform: scale(1.05)
+        }
+
+        button.ghost {
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: #f8fafc;
+            padding: 10px 16px;
+            border-radius: 14px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all .2s
+        }
+
+        button.ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent)
+        }
+
+        section {
+            margin-top: 24px
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: 20px;
+            background: linear-gradient(90deg, #ff00ff, #0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px
+        }
+
+        .card {
+            background: black;
+            padding: 16px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: transform .2s, box-shadow .2s
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4)
+        }
+
+        .sentence-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .german {
+            font-weight: 600;
+            font-size: 18px;
+            color: #fff
+        }
+
+        .english {
+            color: var(--muted);
+            margin-top: 8px;
+            font-size: 15px
+        }
+
+        .play {
+            margin-left: auto
+        }
+
+        .word-map {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px
+        }
+
+        .word {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            text-align: center;
+            min-width: 60px;
+            box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.2)
+        }
+
+        .word .de {
+            display: block;
+            font-weight: 600;
+            color: #fff
+        }
+
+        .word .en {
+            display: block;
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 3px
+        }
+
+        footer {
+            margin-top: 30px;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center
+        }
+
+        @media(min-width:760px) {
+            .cards {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+
+        .container {
+
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            box-sizing: border-box;
+        }
+
+        .sentence {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            word-wrap: break-word;
+        }
+
+        .de {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .en {
+            font-size: 1em;
+            margin-top: 5px;
+            color: #eee;
+        }
+
+        .map {
+            font-size: 0.9em;
+            margin-top: 5px;
+            color: #bbb;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, rgb(5, 73, 163), rgb(166, 1, 178));
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            box-shadow: var(--shadow);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+
+        #practice-output {
+            margin: 15px 0;
+            font-size: 1.1em;
+            min-height: 40px;
+        }
+
+        .word-correct {
+            color: #0f0;
+            font-weight: bold;
+        }
+
+        .word-wrong {
+            color: #f00;
+            font-weight: bold;
+        }
+
+        #suggestion {
+            margin-top: 10px;
+            font-size: 0.95em;
+            color: #ff9;
+        }
+
+        #progress {
+            margin-top: 20px;
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #0f0, #0ff);
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-question {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .quiz-options button {
+            margin: 6px 0;
+        }
+
+        .quiz-feedback {
+            margin-top: 10px;
+            font-size: 1em;
+        }
+
+        /* ✅ Mobile responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+                border-radius: 12px;
+            }
+
+            .sentence {
+                padding: 12px;
+            }
+
+            .de {
+                font-size: 1em;
+                word-wrap: break-word;
+            }
+
+            .en {
+                font-size: 0.9em;
+            }
+
+            .map {
+                font-size: 0.8em;
+            }
+
+            button,
+            input {
+                font-size: 0.95em;
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            h1,
+            h2 {
+                font-size: 1.2em;
+            }
+
+            .de {
+                font-size: 0.9em;
+            }
+
+            .en {
+                font-size: 0.8em;
+            }
+
+            button,
+            input {
+                font-size: 0.85em;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>German A1 & A2 — 100 Useful Sentences (with pronunciation)</h1>
+                <p class="lead">Each sentence has: German sentence, English translation, and a word-by-word mapping. Use
+                    the speaker to hear German pronunciation.</p>
+            </div>
+            <div class="controls">
+                <button class="primary" id="speakAll">Speak All (A1 then A2)</button>
+                <button class="ghost" id="download">Download HTML</button>
+            </div>
+        </header>
+
+        <section id="a1">
+            <div class="section-title">
+                <h2>A1 — Basic Sentences (50)</h2>
+            </div>
+            <div class="cards" id="cardsA1"></div>
+        </section>
+
+        <section id="a2">
+            <div class="section-title">
+                <h2>A2 — Elementary Sentences (50)</h2>
+            </div>
+            <div class="cards" id="cardsA2"></div>
+        </section>
+
+
+        <h1>🇩🇪 German A1 & A2 Practice</h1>
+
+
+
+        <!-- ✅ Practice Section -->
+        <div class="container" id="practice-section">
+            <h2>🎤 Practice Pronunciation</h2>
+            <p>Listen and type the German sentence:</p>
+            <button onclick="playSentence()">🔊 Play Sentence</button>
+            <div id="practice-output"></div>
+            <input type="text" id="user-input" placeholder="Type the German sentence here..." />
+            <button onclick="checkAnswer()">✅ Check</button>
+            <div id="suggestion"></div>
+            <div id="progress">
+                <div id="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- ✅ Quiz Section -->
+        <div class="container" id="quiz-section">
+            <h2>📝 Quiz Yourself</h2>
+            <div id="quiz-question" class="quiz-question"></div>
+            <div id="quiz-options" class="quiz-options"></div>
+            <div id="quiz-feedback" class="quiz-feedback"></div>
+            <div style="display:flex; gap:10px; margin-top:15px;">
+                <button onclick="prevQuiz()">⬅ Previous Question</button>
+                <button onclick="nextQuiz()">➡ Next Question</button>
+            </div>
+        </div>
+
+        <footer>Tip: If speech doesn't sound German, check your browser supports <code>SpeechSynthesis</code> and set a
+            German voice in your OS/browser settings.</footer>
+    </div>
+
+
+
+    <script>
+        const a1Sentences = [
+            { de: "Guten Morgen!", en: "Good morning!", map: [["Guten", "Good"], ["Morgen", "morning"]] },
+            { de: "Wie heißt du?", en: "What is your name?", map: [["Wie", "What"], ["heißt", "is called"], ["du", "you"]] },
+            { de: "Ich heiße Anna.", en: "My name is Anna.", map: [["Ich", "I"], ["heiße", "am called"], ["Anna", "Anna"]] },
+            { de: "Woher kommst du?", en: "Where are you from?", map: [["Woher", "Where from"], ["kommst", "come"], ["du", "you"]] },
+            { de: "Ich komme aus Deutschland.", en: "I come from Germany.", map: [["Ich", "I"], ["komme", "come"], ["aus", "from"], ["Deutschland", "Germany"]] },
+            { de: "Wie geht es dir?", en: "How are you?", map: [["Wie", "How"], ["geht", "goes"], ["es", "it"], ["dir", "to you"]] },
+            { de: "Mir geht es gut.", en: "I am fine.", map: [["Mir", "To me"], ["geht", "goes"], ["es", "it"], ["gut", "well"]] },
+            { de: "Danke schön!", en: "Thank you very much!", map: [["Danke", "Thank you"], ["schön", "very much"]] },
+            { de: "Bitte schön!", en: "You are welcome!", map: [["Bitte", "Please/You’re welcome"], ["schön", "very much"]] },
+            { de: "Ich verstehe nicht.", en: "I don’t understand.", map: [["Ich", "I"], ["verstehe", "understand"], ["nicht", "not"]] },
+            { de: "Sprechen Sie Englisch?", en: "Do you speak English?", map: [["Sprechen", "Speak"], ["Sie", "you(formal)"], ["Englisch", "English"]] },
+            { de: "Ich wohne in Berlin.", en: "I live in Berlin.", map: [["Ich", "I"], ["wohne", "live"], ["in", "in"], ["Berlin", "Berlin"]] },
+            { de: "Ich bin Student.", en: "I am a student.", map: [["Ich", "I"], ["bin", "am"], ["Student", "student"]] },
+            { de: "Wo ist der Bahnhof?", en: "Where is the train station?", map: [["Wo", "Where"], ["ist", "is"], ["der", "the"], ["Bahnhof", "train station"]] },
+            { de: "Ich möchte einen Kaffee.", en: "I would like a coffee.", map: [["Ich", "I"], ["möchte", "would like"], ["einen", "a"], ["Kaffee", "coffee"]] },
+            { de: "Die Rechnung bitte.", en: "The bill, please.", map: [["Die", "The"], ["Rechnung", "bill"], ["bitte", "please"]] },
+            { de: "Ich habe Hunger.", en: "I am hungry.", map: [["Ich", "I"], ["habe", "have"], ["Hunger", "hunger"]] },
+            { de: "Ich habe Durst.", en: "I am thirsty.", map: [["Ich", "I"], ["habe", "have"], ["Durst", "thirst"]] },
+            { de: "Ich möchte bezahlen.", en: "I would like to pay.", map: [["Ich", "I"], ["möchte", "would like"], ["bezahlen", "to pay"]] },
+            { de: "Entschuldigung!", en: "Excuse me!", map: [["Entschuldigung", "Excuse me"]] },
+            { de: "Wie spät ist es?", en: "What time is it?", map: [["Wie", "How"], ["spät", "late/time"], ["ist", "is"], ["es", "it"]] },
+            { de: "Ich habe eine Frage.", en: "I have a question.", map: [["Ich", "I"], ["habe", "have"], ["eine", "a"], ["Frage", "question"]] },
+            { de: "Wo ist die Toilette?", en: "Where is the toilet?", map: [["Wo", "Where"], ["ist", "is"], ["die", "the"], ["Toilette", "toilet"]] },
+            { de: "Ich brauche Hilfe.", en: "I need help.", map: [["Ich", "I"], ["brauche", "need"], ["Hilfe", "help"]] },
+            { de: "Ich mag dieses Buch.", en: "I like this book.", map: [["Ich", "I"], ["mag", "like"], ["dieses", "this"], ["Buch", "book"]] },
+            { de: "Das ist sehr gut.", en: "That is very good.", map: [["Das", "That"], ["ist", "is"], ["sehr", "very"], ["gut", "good"]] },
+            { de: "Ich habe keine Ahnung.", en: "I have no idea.", map: [["Ich", "I"], ["habe", "have"], ["keine", "no"], ["Ahnung", "idea"]] },
+            { de: "Können Sie das wiederholen?", en: "Can you repeat that?", map: [["Können", "Can"], ["Sie", "you(formal)"], ["das", "that"], ["wiederholen", "repeat"]] },
+            { de: "Was bedeutet das?", en: "What does that mean?", map: [["Was", "What"], ["bedeutet", "mean"], ["das", "that"]] },
+            { de: "Ich bin müde.", en: "I am tired.", map: [["Ich", "I"], ["bin", "am"], ["müde", "tired"]] },
+            { de: "Ich bin krank.", en: "I am sick.", map: [["Ich", "I"], ["bin", "am"], ["krank", "sick"]] },
+            { de: "Es ist warm heute.", en: "It is warm today.", map: [["Es", "It"], ["ist", "is"], ["warm", "warm"], ["heute", "today"]] },
+            { de: "Es regnet.", en: "It is raining.", map: [["Es", "It"], ["regnet", "rains"]] },
+            { de: "Ich habe Geburtstag.", en: "It’s my birthday.", map: [["Ich", "I"], ["habe", "have"], ["Geburtstag", "birthday"]] },
+            { de: "Alles Gute zum Geburtstag!", en: "Happy Birthday!", map: [["Alles", "All"], ["Gute", "good"], ["zum", "for the"], ["Geburtstag", "birthday"]] },
+            { de: "Frohe Weihnachten!", en: "Merry Christmas!", map: [["Frohe", "Merry"], ["Weihnachten", "Christmas"]] },
+            { de: "Gute Nacht!", en: "Good night!", map: [["Gute", "Good"], ["Nacht", "night"]] },
+            { de: "Bis bald!", en: "See you soon!", map: [["Bis", "Until"], ["bald", "soon"]] },
+            { de: "Bis morgen!", en: "See you tomorrow!", map: [["Bis", "Until"], ["morgen", "tomorrow"]] },
+            { de: "Ich komme gleich.", en: "I’ll be right back.", map: [["Ich", "I"], ["komme", "come"], ["gleich", "right away"]] },
+            { de: "Ich wohne hier.", en: "I live here.", map: [["Ich", "I"], ["wohne", "live"], ["hier", "here"]] },
+            { de: "Ich arbeite hier.", en: "I work here.", map: [["Ich", "I"], ["arbeite", "work"], ["hier", "here"]] },
+            { de: "Das ist mein Freund.", en: "This is my friend (male).", map: [["Das", "This"], ["ist", "is"], ["mein", "my"], ["Freund", "friend"]] },
+            { de: "Das ist meine Freundin.", en: "This is my friend (female).", map: [["Das", "This"], ["ist", "is"], ["meine", "my"], ["Freundin", "friend (female)"]] },
+            { de: "Ich habe eine Schwester.", en: "I have a sister.", map: [["Ich", "I"], ["habe", "have"], ["eine", "a"], ["Schwester", "sister"]] },
+            { de: "Ich habe einen Bruder.", en: "I have a brother.", map: [["Ich", "I"], ["habe", "have"], ["einen", "a"], ["Bruder", "brother"]] },
+            { de: "Ich spreche ein bisschen Deutsch.", en: "I speak a little German.", map: [["Ich", "I"], ["spreche", "speak"], ["ein bisschen", "a little"], ["Deutsch", "German"]] },
+            { de: "Können Sie langsamer sprechen?", en: "Can you speak more slowly?", map: [["Können", "Can"], ["Sie", "you(formal)"], ["langsamer", "slower"], ["sprechen", "speak"]] },
+            { de: "Ich komme sofort.", en: "I am coming right away.", map: [["Ich", "I"], ["komme", "come"], ["sofort", "immediately"]] },
+            { de: "Ich gehe nach Hause.", en: "I am going home.", map: [["Ich", "I"], ["gehe", "go"], ["nach", "to"], ["Hause", "home"]] },
+            { de: "Willkommen!", en: "Welcome!", map: [["Willkommen", "Welcome"]] },
+            { de: "Viel Glück!", en: "Good luck!", map: [["Viel", "Much"], ["Glück", "luck"]] },
+            { de: "Gute Reise!", en: "Have a good trip!", map: [["Gute", "Good"], ["Reise", "trip"]] },
+            { de: "Schönes Wochenende!", en: "Have a nice weekend!", map: [["Schönes", "Nice"], ["Wochenende", "weekend"]] },
+            { de: "Ich bin bereit.", en: "I am ready.", map: [["Ich", "I"], ["bin", "am"], ["bereit", "ready"]] },
+            { de: "Ich habe es vergessen.", en: "I forgot it.", map: [["Ich", "I"], ["habe", "have"], ["es", "it"], ["vergessen", "forgotten"]] },
+            { de: "Kein Problem!", en: "No problem!", map: [["Kein", "No"], ["Problem", "problem"]] },
+            { de: "Ich bin glücklich.", en: "I am happy.", map: [["Ich", "I"], ["bin", "am"], ["glücklich", "happy"]] },
+            { de: "Ich bin traurig.", en: "I am sad.", map: [["Ich", "I"], ["bin", "am"], ["traurig", "sad"]] },
+            { de: "Was kostet das?", en: "How much does it cost?", map: [["Was", "What"], ["kostet", "costs"], ["das", "that/it"]] },
+            { de: "Ich möchte Wasser.", en: "I would like water.", map: [["Ich", "I"], ["möchte", "would like"], ["Wasser", "water"]] },
+            { de: "Noch einmal, bitte.", en: "Once again, please.", map: [["Noch einmal", "Once again"], ["bitte", "please"]] },
+            { de: "Langsam, bitte.", en: "Slowly, please.", map: [["Langsam", "Slowly"], ["bitte", "please"]] },
+            { de: "Herzlichen Dank!", en: "Many thanks!", map: [["Herzlichen", "Heartfelt"], ["Dank", "thanks"]] },
+            { de: "Alles klar.", en: "All right/Okay.", map: [["Alles", "Everything"], ["klar", "clear"]] },
+            { de: "Ich weiß nicht.", en: "I don’t know.", map: [["Ich", "I"], ["weiß", "know"], ["nicht", "not"]] },
+            { de: "Es tut mir leid.", en: "I am sorry.", map: [["Es", "It"], ["tut", "does"], ["mir", "to me"], ["leid", "sorry"]] },
+            { de: "Wie viel Uhr ist es?", en: "What time is it?", map: [["Wie", "How"], ["viel", "much"], ["Uhr", "clock/time"], ["ist", "is"], ["es", "it"]] },
+            { de: "Das ist interessant.", en: "That is interesting.", map: [["Das", "That"], ["ist", "is"], ["interessant", "interesting"]] },
+            { de: "Das gefällt mir.", en: "I like that.", map: [["Das", "That"], ["gefällt", "pleases"], ["mir", "me"]] }
+
+        ];
+
+        const a2Sentences = [
+            { de: "Ich muss morgen früh arbeiten.", en: "I have to work early tomorrow.", map: [["Ich", "I"], ["muss", "must"], ["morgen", "tomorrow"], ["früh", "early"], ["arbeiten", "work"]] },
+            { de: "Kannst du mir bitte helfen?", en: "Can you please help me?", map: [["Kannst", "Can"], ["du", "you"], ["mir", "me"], ["bitte", "please"], ["helfen", "help"]] },
+            { de: "Ich interessiere mich für Musik.", en: "I am interested in music.", map: [["Ich", "I"], ["interessiere", "interest"], ["mich", "myself"], ["für", "for"], ["Musik", "music"]] },
+            { de: "Wir gehen heute ins Kino.", en: "We are going to the cinema today.", map: [["Wir", "We"], ["gehen", "go"], ["heute", "today"], ["ins", "into the"], ["Kino", "cinema"]] },
+            { de: "Hast du gestern Fußball gespielt?", en: "Did you play football yesterday?", map: [["Hast", "Did/Have"], ["du", "you"], ["gestern", "yesterday"], ["Fußball", "football"], ["gespielt", "played"]] },
+            { de: "Ich habe keine Zeit.", en: "I have no time.", map: [["Ich", "I"], ["habe", "have"], ["keine", "no"], ["Zeit", "time"]] },
+            { de: "Das Wetter ist heute schön.", en: "The weather is nice today.", map: [["Das", "The"], ["Wetter", "weather"], ["ist", "is"], ["heute", "today"], ["schön", "nice"]] },
+            { de: "Wir fahren nächsten Sommer nach Italien.", en: "We are going to Italy next summer.", map: [["Wir", "We"], ["fahren", "travel/go"], ["nächsten", "next"], ["Sommer", "summer"], ["nach", "to"], ["Italien", "Italy"]] },
+            { de: "Ich habe gestern ein Buch gekauft.", en: "I bought a book yesterday.", map: [["Ich", "I"], ["habe", "have"], ["gestern", "yesterday"], ["ein", "a"], ["Buch", "book"], ["gekauft", "bought"]] },
+            { de: "Meine Schwester studiert an der Universität.", en: "My sister studies at the university.", map: [["Meine", "My"], ["Schwester", "sister"], ["studiert", "studies"], ["an", "at"], ["der", "the"], ["Universität", "university"]] },
+            { de: "Ich habe gestern meine Freunde getroffen.", en: "I met my friends yesterday.", map: [["Ich", "I"], ["habe", "have"], ["gestern", "yesterday"], ["meine", "my"], ["Freunde", "friends"], ["getroffen", "met"]] },
+            { de: "Er liest gern Bücher über Geschichte.", en: "He likes to read books about history.", map: [["Er", "He"], ["liest", "reads"], ["gern", "gladly/likes"], ["Bücher", "books"], ["über", "about"], ["Geschichte", "history"]] },
+            { de: "Wir müssen das Problem lösen.", en: "We must solve the problem.", map: [["Wir", "We"], ["müssen", "must"], ["das", "the"], ["Problem", "problem"], ["lösen", "solve"]] },
+            { de: "Sie wartet an der Bushaltestelle.", en: "She is waiting at the bus stop.", map: [["Sie", "She"], ["wartet", "waits"], ["an", "at"], ["der", "the"], ["Bushaltestelle", "bus stop"]] },
+            { de: "Ich esse gern Obst und Gemüse.", en: "I like to eat fruit and vegetables.", map: [["Ich", "I"], ["esse", "eat"], ["gern", "gladly/like"], ["Obst", "fruit"], ["und", "and"], ["Gemüse", "vegetables"]] },
+            { de: "Wir machen am Wochenende einen Ausflug.", en: "We are making a trip on the weekend.", map: [["Wir", "We"], ["machen", "make/do"], ["am", "on the"], ["Wochenende", "weekend"], ["einen", "a"], ["Ausflug", "trip"]] },
+            { de: "Ich schreibe einen Brief an meine Eltern.", en: "I am writing a letter to my parents.", map: [["Ich", "I"], ["schreibe", "write"], ["einen", "a"], ["Brief", "letter"], ["an", "to"], ["meine", "my"], ["Eltern", "parents"]] },
+            { de: "Sie fährt jeden Tag mit dem Fahrrad zur Arbeit.", en: "She rides her bike to work every day.", map: [["Sie", "She"], ["fährt", "rides"], ["jeden", "every"], ["Tag", "day"], ["mit", "with"], ["dem", "the"], ["Fahrrad", "bicycle"], ["zur", "to the"], ["Arbeit", "work"]] },
+            { de: "Wir feiern nächste Woche meinen Geburtstag.", en: "We are celebrating my birthday next week.", map: [["Wir", "We"], ["feiern", "celebrate"], ["nächste", "next"], ["Woche", "week"], ["meinen", "my"], ["Geburtstag", "birthday"]] },
+            { de: "Ich habe Angst vor Hunden.", en: "I am afraid of dogs.", map: [["Ich", "I"], ["habe", "have"], ["Angst", "fear"], ["vor", "of"], ["Hunden", "dogs"]] },
+            { de: "Ich habe meine Hausaufgaben noch nicht gemacht.", en: "I have not done my homework yet.", map: [["Ich", "I"], ["habe", "have"], ["meine", "my"], ["Hausaufgaben", "homework"], ["noch", "yet"], ["nicht", "not"], ["gemacht", "done"]] },
+            { de: "Können Sie mir den Weg zum Bahnhof zeigen?", en: "Can you show me the way to the train station?", map: [["Können", "Can"], ["Sie", "you (formal)"], ["mir", "me"], ["den", "the"], ["Weg", "way"], ["zum", "to the"], ["Bahnhof", "train station"], ["zeigen", "show"]] },
+            { de: "Ich freue mich auf die Ferien.", en: "I am looking forward to the holidays.", map: [["Ich", "I"], ["freue", "look forward"], ["mich", "myself"], ["auf", "to"], ["die", "the"], ["Ferien", "holidays"]] },
+            { de: "Wir haben gestern einen Film gesehen.", en: "We watched a movie yesterday.", map: [["Wir", "We"], ["haben", "have"], ["gestern", "yesterday"], ["einen", "a"], ["Film", "movie"], ["gesehen", "watched"]] },
+            { de: "Er arbeitet seit drei Jahren in dieser Firma.", en: "He has been working in this company for three years.", map: [["Er", "He"], ["arbeitet", "works"], ["seit", "since/for"], ["drei", "three"], ["Jahren", "years"], ["in", "in"], ["dieser", "this"], ["Firma", "company"]] },
+            { de: "Kannst du bitte das Fenster schließen?", en: "Can you please close the window?", map: [["Kannst", "Can"], ["du", "you"], ["bitte", "please"], ["das", "the"], ["Fenster", "window"], ["schließen", "close"]] },
+            { de: "Ich habe meine Schlüssel verloren.", en: "I lost my keys.", map: [["Ich", "I"], ["habe", "have"], ["meine", "my"], ["Schlüssel", "keys"], ["verloren", "lost"]] },
+            { de: "Wir müssen heute viel lernen.", en: "We have to study a lot today.", map: [["Wir", "We"], ["müssen", "must"], ["heute", "today"], ["viel", "a lot"], ["lernen", "study"]] },
+            { de: "Der Zug kommt in zehn Minuten an.", en: "The train arrives in ten minutes.", map: [["Der", "The"], ["Zug", "train"], ["kommt", "comes"], ["in", "in"], ["zehn", "ten"], ["Minuten", "minutes"], ["an", "arrives"]] },
+            { de: "Ich bleibe am Wochenende zu Hause.", en: "I am staying at home on the weekend.", map: [["Ich", "I"], ["bleibe", "stay"], ["am", "on the"], ["Wochenende", "weekend"], ["zu", "at"], ["Hause", "home"]] },
+            { de: "Hast du schon gegessen?", en: "Have you already eaten?", map: [["Hast", "Have"], ["du", "you"], ["schon", "already"], ["gegessen", "eaten"]] },
+            { de: "Wir gehen jeden Sonntag spazieren.", en: "We go for a walk every Sunday.", map: [["Wir", "We"], ["gehen", "go"], ["jeden", "every"], ["Sonntag", "Sunday"], ["spazieren", "walk"]] },
+            { de: "Ich brauche eine Fahrkarte nach München.", en: "I need a ticket to Munich.", map: [["Ich", "I"], ["brauche", "need"], ["eine", "a"], ["Fahrkarte", "ticket"], ["nach", "to"], ["München", "Munich"]] },
+            { de: "Sie hat lange blonde Haare.", en: "She has long blonde hair.", map: [["Sie", "She"], ["hat", "has"], ["lange", "long"], ["blonde", "blonde"], ["Haare", "hair"]] },
+            { de: "Wir wohnen seit einem Jahr in dieser Stadt.", en: "We have been living in this city for a year.", map: [["Wir", "We"], ["wohnen", "live"], ["seit", "since/for"], ["einem", "a"], ["Jahr", "year"], ["in", "in"], ["dieser", "this"], ["Stadt", "city"]] },
+            { de: "Kannst du langsamer sprechen?", en: "Can you speak more slowly?", map: [["Kannst", "Can"], ["du", "you"], ["langsamer", "slower"], ["sprechen", "speak"]] },
+            { de: "Ich habe Kopfschmerzen.", en: "I have a headache.", map: [["Ich", "I"], ["habe", "have"], ["Kopfschmerzen", "headache"]] },
+            { de: "Wir spielen oft Karten am Abend.", en: "We often play cards in the evening.", map: [["Wir", "We"], ["spielen", "play"], ["oft", "often"], ["Karten", "cards"], ["am", "in the"], ["Abend", "evening"]] },
+            { de: "Er schläft jeden Tag acht Stunden.", en: "He sleeps eight hours every day.", map: [["Er", "He"], ["schläft", "sleeps"], ["jeden", "every"], ["Tag", "day"], ["acht", "eight"], ["Stunden", "hours"]] },
+            { de: "Ich mag keine laute Musik.", en: "I don’t like loud music.", map: [["Ich", "I"], ["mag", "like"], ["keine", "no/not"], ["laute", "loud"], ["Musik", "music"]] },
+            { de: "Sie liest jeden Abend die Zeitung.", en: "She reads the newspaper every evening.", map: [["Sie", "She"], ["liest", "reads"], ["jeden", "every"], ["Abend", "evening"], ["die", "the"], ["Zeitung", "newspaper"]] },
+            { de: "Wir treffen uns morgen im Park.", en: "We will meet tomorrow in the park.", map: [["Wir", "We"], ["treffen", "meet"], ["uns", "us"], ["morgen", "tomorrow"], ["im", "in the"], ["Park", "park"]] },
+            { de: "Ich trinke morgens gern Kaffee.", en: "I like drinking coffee in the morning.", map: [["Ich", "I"], ["trinke", "drink"], ["morgens", "in the mornings"], ["gern", "gladly/like"], ["Kaffee", "coffee"]] },
+            { de: "Sie arbeitet als Lehrerin.", en: "She works as a teacher.", map: [["Sie", "She"], ["arbeitet", "works"], ["als", "as"], ["Lehrerin", "teacher"]] },
+            { de: "Wir bleiben nur zwei Tage in Hamburg.", en: "We are staying only two days in Hamburg.", map: [["Wir", "We"], ["bleiben", "stay"], ["nur", "only"], ["zwei", "two"], ["Tage", "days"], ["in", "in"], ["Hamburg", "Hamburg"]] },
+            { de: "Kann ich mit Karte bezahlen?", en: "Can I pay by card?", map: [["Kann", "Can"], ["ich", "I"], ["mit", "with/by"], ["Karte", "card"], ["bezahlen", "pay"]] },
+            { de: "Ich habe gestern lange geschlafen.", en: "I slept for a long time yesterday.", map: [["Ich", "I"], ["habe", "have"], ["gestern", "yesterday"], ["lange", "long"], ["geschlafen", "slept"]] },
+            { de: "Wir gehen heute Abend essen.", en: "We are going out to eat tonight.", map: [["Wir", "We"], ["gehen", "go"], ["heute", "today"], ["Abend", "evening"], ["essen", "eat"]] },
+            { de: "Er hat seine Tasche im Bus vergessen.", en: "He forgot his bag on the bus.", map: [["Er", "He"], ["hat", "has"], ["seine", "his"], ["Tasche", "bag"], ["im", "in the"], ["Bus", "bus"], ["vergessen", "forgot"]] },
+            { de: "Ich habe ein neues Handy gekauft.", en: "I bought a new phone.", map: [["Ich", "I"], ["habe", "have"], ["ein", "a"], ["neues", "new"], ["Handy", "phone"], ["gekauft", "bought"]] },
+            { de: "Wir fahren morgen an den Strand.", en: "We are going to the beach tomorrow.", map: [["Wir", "We"], ["fahren", "go/drive"], ["morgen", "tomorrow"], ["an", "to"], ["den", "the"], ["Strand", "beach"]] },
+            { de: "Ich möchte später Arzt werden.", en: "I want to become a doctor later.", map: [["Ich", "I"], ["möchte", "would like/want"], ["später", "later"], ["Arzt", "doctor"], ["werden", "become"]] },
+            { de: "Sie spricht sehr gut Deutsch.", en: "She speaks German very well.", map: [["Sie", "She"], ["spricht", "speaks"], ["sehr", "very"], ["gut", "good"], ["Deutsch", "German"]] },
+            { de: "Wir müssen bald nach Hause gehen.", en: "We must go home soon.", map: [["Wir", "We"], ["müssen", "must"], ["bald", "soon"], ["nach", "to"], ["Hause", "home"], ["gehen", "go"]] },
+            { de: "Ich habe gestern eine E-Mail bekommen.", en: "I received an email yesterday.", map: [["Ich", "I"], ["habe", "have"], ["gestern", "yesterday"], ["eine", "an"], ["E-Mail", "email"], ["bekommen", "received"]] },
+            { de: "Kannst du mir ein Glas Wasser bringen?", en: "Can you bring me a glass of water?", map: [["Kannst", "Can"], ["du", "you"], ["mir", "me"], ["ein", "a"], ["Glas", "glass"], ["Wasser", "water"], ["bringen", "bring"]] },
+            { de: "Wir haben letzte Woche unsere Großeltern besucht.", en: "We visited our grandparents last week.", map: [["Wir", "We"], ["haben", "have"], ["letzte", "last"], ["Woche", "week"], ["unsere", "our"], ["Großeltern", "grandparents"], ["besucht", "visited"]] },
+            { de: "Er fährt morgen nach Berlin.", en: "He is going to Berlin tomorrow.", map: [["Er", "He"], ["fährt", "goes/drives"], ["morgen", "tomorrow"], ["nach", "to"], ["Berlin", "Berlin"]] },
+            { de: "Ich habe mein Passwort vergessen.", en: "I forgot my password.", map: [["Ich", "I"], ["habe", "have"], ["mein", "my"], ["Passwort", "password"], ["vergessen", "forgot"]] },
+            { de: "Wir essen heute Abend Pizza.", en: "We are eating pizza tonight.", map: [["Wir", "We"], ["essen", "eat"], ["heute", "today"], ["Abend", "evening"], ["Pizza", "pizza"]] },
+            { de: "Sie tanzt gern im Club.", en: "She likes to dance in the club.", map: [["Sie", "She"], ["tanzt", "dances"], ["gern", "gladly/likes"], ["im", "in the"], ["Club", "club"]] },
+
+        ];
+
+        function renderCards(sentences, containerId) {
+            const container = document.getElementById(containerId);
+            sentences.forEach((s) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const row = document.createElement('div');
+                row.className = 'sentence-row';
+
+                const de = document.createElement('div');
+                de.className = 'german';
+                de.textContent = s.de;
+
+                const btn = document.createElement('button');
+                btn.textContent = '🔊';
+                btn.className = 'play';
+                btn.onclick = () => speakGerman(s.de);
+
+                row.appendChild(de);
+                row.appendChild(btn);
+
+                const en = document.createElement('div');
+                en.className = 'english';
+                en.textContent = s.en;
+
+                const mapDiv = document.createElement('div');
+                mapDiv.className = 'word-map';
+                s.map.forEach(([deWord, enWord]) => {
+                    const w = document.createElement('div');
+                    w.className = 'word';
+                    w.innerHTML = `<span class="de">${deWord}</span><span class="en">${enWord}</span>`;
+                    mapDiv.appendChild(w);
+                });
+
+                card.appendChild(row);
+                card.appendChild(en);
+                card.appendChild(mapDiv);
+
+                container.appendChild(card);
+            });
+        }
+
+        function speakGerman(text) {
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'de-DE';
+            speechSynthesis.speak(utter);
+        }
+
+        renderCards(a1Sentences, 'cardsA1');
+        renderCards(a2Sentences, 'cardsA2');
+
+
+
+        // ✅ Practice Section
+
+        const sentences = [
+            { de: "Guten Morgen!", en: "Good morning!" },
+            { de: "Wie heißt du?", en: "What is your name?" },
+            { de: "Ich heiße Anna.", en: "My name is Anna." },
+            { de: "Woher kommst du?", en: "Where are you from?" }
+        ];
+
+        let currentIndex = 0;
+
+        function playSentence() {
+            const text = sentences[currentIndex].de;
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = "de-DE";
+
+            // Optional: set a specific German voice if available
+            const voices = speechSynthesis.getVoices();
+            const germanVoice = voices.find(v => v.lang.startsWith("de"));
+            if (germanVoice) utter.voice = germanVoice;
+
+            // Speak the German sentence
+            speechSynthesis.speak(utter);
+
+            // Show the English translation below the button
+            document.getElementById("practice-output").innerHTML = `<span style="color: #0ff; font-weight:bold;">${sentences[currentIndex].en}</span>`;
+
+            // Move to next sentence for the next click
+            currentIndex++;
+            if (currentIndex >= sentences.length) currentIndex = 0;
+        }
+
+        function checkAnswer() {
+            const user = document.getElementById("user-input").value.trim();
+            const correct = sentences[currentIndex === 0 ? sentences.length - 1 : currentIndex - 1].de.trim(); // adjust index
+            let output = "";
+
+            const userWords = user.split(" ");
+            const correctWords = correct.split(" ");
+
+            correctWords.forEach((w, i) => {
+                if (userWords[i] && userWords[i].toLowerCase() === w.toLowerCase()) {
+                    output += `<span class="word-correct">${w}</span> `;
+                } else {
+                    output += `<span class="word-wrong">${userWords[i] || "___"}</span> `;
+                }
+            });
+
+            document.getElementById("practice-output").innerHTML = output;
+
+            if (user.toLowerCase() !== correct.toLowerCase()) {
+                document.getElementById("suggestion").innerHTML = "❌ Correct answer: " + correct;
+            } else {
+                document.getElementById("suggestion").innerHTML = "✅ Perfect!";
+            }
+
+            let bar = document.getElementById("progress-bar");
+            bar.style.width = ((currentIndex) / sentences.length) * 100 + "%";
+
+            document.getElementById("user-input").value = "";
+        }
+
+
+
+
+        // ✅ Quiz Section
+        const quizData = [
+
+            { q: "What does 'Wie heißt du?' mean?", options: ["How are you?", "What is your name?", "Where are you from?"], correct: 1 },
+            { q: "Translate 'Ich heiße Anna.'", options: ["I am Anna.", "My name is Anna.", "I come from Anna."], correct: 1 },
+            { q: "What does 'Woher kommst du?' mean?", options: ["Where are you from?", "What is your job?", "Where are you going?"], correct: 0 },
+            { q: "Translate 'Ich komme aus Deutschland.'", options: ["I live in Germany.", "I come from Germany.", "I go to Germany."], correct: 1 },
+            { q: "What does 'Wie geht es dir?' mean?", options: ["Where are you?", "How are you?", "What do you do?"], correct: 1 },
+            { q: "Translate 'Mir geht es gut.'", options: ["I am fine.", "I am going home.", "I am busy."], correct: 0 },
+            { q: "What does 'Danke schön!' mean?", options: ["You are welcome!", "Thank you very much!", "Goodbye!"], correct: 1 },
+            { q: "Translate 'Bitte schön!'", options: ["Please!", "You’re welcome!", "Excuse me!"], correct: 1 },
+            { q: "What does 'Ich verstehe nicht.' mean?", options: ["I don’t know.", "I don’t understand.", "I don’t speak."], correct: 1 },
+            { q: "Translate 'Können Sie das wiederholen?'", options: ["Can you repeat that?", "Do you understand?", "Can you help me?"], correct: 0 },
+
+            { q: "What does 'Entschuldigung!' mean?", options: ["Excuse me!", "Thank you!", "Good luck!"], correct: 0 },
+            { q: "Translate 'Sprechen Sie Englisch?'", options: ["Do you speak English?", "Can you read English?", "Do you like English?"], correct: 0 },
+            { q: "What does 'Wo ist die Toilette?' mean?", options: ["Where is the bus stop?", "Where is the toilet?", "Where is the room?"], correct: 1 },
+            { q: "Translate 'Wie viel kostet das?'", options: ["How much does that cost?", "Where is it?", "What is that?"], correct: 0 },
+            { q: "What does 'Ich habe Hunger.' mean?", options: ["I am tired.", "I am hungry.", "I am happy."], correct: 1 },
+            { q: "Translate 'Ich habe Durst.'", options: ["I am thirsty.", "I am full.", "I am sleepy."], correct: 0 },
+            { q: "What does 'Gute Nacht!' mean?", options: ["Good morning!", "Good evening!", "Good night!"], correct: 2 },
+            { q: "Translate 'Guten Tag!'", options: ["Good afternoon!", "Hello!", "Goodbye!"], correct: 0 },
+            { q: "What does 'Ich wohne in Berlin.' mean?", options: ["I live in Berlin.", "I go to Berlin.", "I come from Berlin."], correct: 0 },
+            { q: "Translate 'Ich arbeite als Lehrer.'", options: ["I work as a teacher.", "I want to be a teacher.", "I study teaching."], correct: 0 },
+
+            { q: "What does 'Haben Sie Kinder?' mean?", options: ["Do you like children?", "Do you have children?", "Are you a child?"], correct: 1 },
+            { q: "Translate 'Ich bin verheiratet.'", options: ["I am married.", "I am single.", "I am divorced."], correct: 0 },
+            { q: "What does 'Ich bin müde.' mean?", options: ["I am tired.", "I am angry.", "I am hungry."], correct: 0 },
+            { q: "Translate 'Ich bin krank.'", options: ["I am busy.", "I am sick.", "I am fine."], correct: 1 },
+            { q: "What does 'Mir ist kalt.' mean?", options: ["I am cold.", "I am hot.", "I am happy."], correct: 0 },
+            { q: "Translate 'Mir ist warm.'", options: ["I am hungry.", "I am warm.", "I am sick."], correct: 1 },
+            { q: "What does 'Ich bin Student.' mean?", options: ["I am a teacher.", "I am a student.", "I am studying German."], correct: 1 },
+            { q: "Translate 'Ich lerne Deutsch.'", options: ["I like German.", "I am learning German.", "I speak German."], correct: 1 },
+            { q: "What does 'Können Sie mir helfen?' mean?", options: ["Can you help me?", "Can you show me?", "Can you teach me?"], correct: 0 },
+            { q: "Translate 'Wo wohnst du?'", options: ["Where do you live?", "Where do you go?", "Where are you from?"], correct: 0 },
+
+
+            { q: "What does 'Wo ist der Bahnhof?' mean?", options: ["Where is the bus stop?", "Where is the train station?", "Where is the airport?"], correct: 1 },
+            { q: "Translate 'Die Rechnung, bitte.'", options: ["The book, please.", "The ticket, please.", "The bill, please."], correct: 2 },
+            { q: "What does 'Ich möchte einen Kaffee.' mean?", options: ["I drink coffee.", "I would like a coffee.", "I need coffee."], correct: 1 },
+            { q: "Translate 'Ein Bier, bitte.'", options: ["One beer, please.", "Another beer, please.", "Big beer, please."], correct: 0 },
+            { q: "What does 'Ein Wasser, bitte.' mean?", options: ["One water, please.", "Cold water, please.", "More water, please."], correct: 0 },
+            { q: "Translate 'Ich liebe dich.'", options: ["I like you.", "I love you.", "I need you."], correct: 1 },
+            { q: "What does 'Ich mag Pizza.' mean?", options: ["I like pizza.", "I eat pizza.", "I want pizza."], correct: 0 },
+            { q: "Translate 'Ich spiele Fußball.'", options: ["I play football.", "I like football.", "I watch football."], correct: 0 },
+            { q: "What does 'Ich gehe nach Hause.' mean?", options: ["I go home.", "I go outside.", "I go to work."], correct: 0 },
+            { q: "Translate 'Ich lese ein Buch.'", options: ["I am reading a book.", "I have a book.", "I want a book."], correct: 0 },
+
+            { q: "What does 'Ich schreibe einen Brief.' mean?", options: ["I write a letter.", "I read a letter.", "I send a letter."], correct: 0 },
+            { q: "Translate 'Ich fahre mit dem Bus.'", options: ["I drive a bus.", "I go by bus.", "I wait for the bus."], correct: 1 },
+            { q: "What does 'Ich kaufe Brot.' mean?", options: ["I buy bread.", "I eat bread.", "I want bread."], correct: 0 },
+            { q: "Translate 'Ich sehe fern.'", options: ["I am cooking.", "I am watching TV.", "I am resting."], correct: 1 },
+            { q: "What does 'Ich schlafe.' mean?", options: ["I sleep.", "I eat.", "I drink."], correct: 0 },
+            { q: "Translate 'Ich höre Musik.'", options: ["I listen to music.", "I play music.", "I sing music."], correct: 0 },
+            { q: "What does 'Ich tanze gern.' mean?", options: ["I dance well.", "I like dancing.", "I want to dance."], correct: 1 },
+            { q: "Translate 'Ich koche gern.'", options: ["I like cooking.", "I am cooking now.", "I want to cook."], correct: 0 },
+            { q: "What does 'Ich lerne Englisch.' mean?", options: ["I like English.", "I am learning English.", "I speak English."], correct: 1 },
+            { q: "Translate 'Ich studiere Mathematik.'", options: ["I like mathematics.", "I study mathematics.", "I teach mathematics."], correct: 1 },
+
+            { q: "What does 'Ich habe eine Frage.' mean?", options: ["I have an answer.", "I have a question.", "I have a problem."], correct: 1 },
+            { q: "Translate 'Ich verstehe die Aufgabe.'", options: ["I understand the task.", "I do the homework.", "I read the task."], correct: 0 },
+            { q: "What does 'Ich brauche Hilfe.' mean?", options: ["I need help.", "I want help.", "I can help."], correct: 0 },
+            { q: "Translate 'Ich habe Zeit.'", options: ["I have time.", "I need time.", "I make time."], correct: 0 },
+            { q: "What does 'Ich habe kein Geld.' mean?", options: ["I have no money.", "I don’t need money.", "I want money."], correct: 0 },
+            { q: "Translate 'Ich habe viele Freunde.'", options: ["I have many friends.", "I need friends.", "I want friends."], correct: 0 },
+            { q: "What does 'Ich habe eine Schwester.' mean?", options: ["I have a sister.", "I am a sister.", "I see a sister."], correct: 0 },
+            { q: "Translate 'Ich habe einen Bruder.'", options: ["I am a brother.", "I have a brother.", "I see a brother."], correct: 1 },
+            { q: "What does 'Ich habe ein Auto.' mean?", options: ["I want a car.", "I have a car.", "I need a car."], correct: 1 },
+            { q: "Translate 'Ich habe kein Auto.'", options: ["I don’t have a car.", "I want no car.", "I need no car."], correct: 0 },
+
+            { q: "What does 'Ich wohne allein.' mean?", options: ["I live alone.", "I want to live.", "I have a house."], correct: 0 },
+            { q: "Translate 'Ich wohne mit meiner Familie.'", options: ["I live with my family.", "I want a family.", "I see my family."], correct: 0 },
+            { q: "What does 'Ich bin 20 Jahre alt.' mean?", options: ["I am 20 years old.", "I have 20 years.", "I want 20 years."], correct: 0 },
+            { q: "Translate 'Ich bin glücklich.'", options: ["I am happy.", "I am sad.", "I am angry."], correct: 0 },
+            { q: "What does 'Ich bin traurig.' mean?", options: ["I am tired.", "I am sad.", "I am hungry."], correct: 1 },
+            { q: "Translate 'Ich bin wütend.'", options: ["I am worried.", "I am angry.", "I am fine."], correct: 1 },
+            { q: "What does 'Ich bin nervös.' mean?", options: ["I am nervous.", "I am sick.", "I am tired."], correct: 0 },
+            { q: "Translate 'Ich bin zufrieden.'", options: ["I am satisfied.", "I am full.", "I am calm."], correct: 0 },
+            { q: "What does 'Ich habe Angst.' mean?", options: ["I am afraid.", "I am tired.", "I am busy."], correct: 0 },
+            { q: "Translate 'Ich habe Glück.'", options: ["I am lucky.", "I am happy.", "I am good."], correct: 0 },
+
+            { q: "What does 'Es regnet.' mean?", options: ["It rains.", "It is sunny.", "It is windy."], correct: 0 },
+            { q: "Translate 'Es schneit.'", options: ["It is cold.", "It snows.", "It is freezing."], correct: 1 },
+            { q: "What does 'Die Sonne scheint.' mean?", options: ["The sun is shining.", "The sun is setting.", "The sun is hot."], correct: 0 },
+            { q: "Translate 'Es ist warm.'", options: ["It is hot.", "It is warm.", "It is nice."], correct: 1 },
+            { q: "What does 'Es ist kalt.' mean?", options: ["It is hot.", "It is cold.", "It is cool."], correct: 1 },
+            { q: "Translate 'Es ist windig.'", options: ["It is windy.", "It is raining.", "It is stormy."], correct: 0 },
+            { q: "What does 'Es ist sonnig.' mean?", options: ["It is sunny.", "It is bright.", "It is clear."], correct: 0 },
+            { q: "Translate 'Es ist bewölkt.'", options: ["It is cloudy.", "It is foggy.", "It is snowy."], correct: 0 },
+            { q: "What does 'Es ist neblig.' mean?", options: ["It is foggy.", "It is windy.", "It is cold."], correct: 0 },
+            { q: "Translate 'Es ist schön.'", options: ["It is beautiful.", "It is good.", "It is nice."], correct: 0 },
+
+            { q: "What does 'Heute ist Montag.' mean?", options: ["Today is Sunday.", "Today is Monday.", "Today is Friday."], correct: 1 },
+            { q: "Translate 'Morgen ist Dienstag.'", options: ["Tomorrow is Tuesday.", "Tomorrow is Monday.", "Tomorrow is Wednesday."], correct: 0 },
+            { q: "What does 'Gestern war Sonntag.' mean?", options: ["Yesterday was Saturday.", "Yesterday was Sunday.", "Yesterday was Monday."], correct: 1 },
+            { q: "Translate 'Es ist Januar.'", options: ["It is January.", "It is June.", "It is July."], correct: 0 },
+            { q: "What does 'Es ist Sommer.' mean?", options: ["It is spring.", "It is summer.", "It is winter."], correct: 1 },
+            { q: "Translate 'Es ist Winter.'", options: ["It is autumn.", "It is winter.", "It is spring."], correct: 1 },
+            { q: "What does 'Es ist Herbst.' mean?", options: ["It is autumn.", "It is summer.", "It is spring."], correct: 0 },
+            { q: "Translate 'Es ist Frühling.'", options: ["It is winter.", "It is spring.", "It is summer."], correct: 1 },
+            { q: "What does 'Ich gehe ins Kino.' mean?", options: ["I go to the cinema.", "I watch cinema.", "I like cinema."], correct: 0 },
+            { q: "Translate 'Ich gehe ins Restaurant.'", options: ["I go to the restaurant.", "I eat in the restaurant.", "I like the restaurant."], correct: 0 },
+
+            { q: "What does 'Ich gehe in die Schule.' mean?", options: ["I go to school.", "I like school.", "I study school."], correct: 0 },
+            { q: "Translate 'Ich gehe zur Arbeit.'", options: ["I go to work.", "I like work.", "I do work."], correct: 0 },
+            { q: "What does 'Ich gehe einkaufen.' mean?", options: ["I go shopping.", "I go eating.", "I go walking."], correct: 0 },
+            { q: "Translate 'Ich gehe spazieren.'", options: ["I go jogging.", "I go walking.", "I go running."], correct: 1 },
+            { q: "What does 'Ich fahre Fahrrad.' mean?", options: ["I drive a car.", "I ride a bicycle.", "I walk."], correct: 1 },
+            { q: "Translate 'Ich fahre Auto.'", options: ["I ride a car.", "I drive a car.", "I have a car."], correct: 1 },
+            { q: "What does 'Ich nehme den Zug.' mean?", options: ["I take the train.", "I see the train.", "I want a train."], correct: 0 },
+            { q: "Translate 'Ich nehme das Taxi.'", options: ["I see the taxi.", "I take the taxi.", "I call the taxi."], correct: 1 },
+            { q: "What does 'Ich nehme den Bus.' mean?", options: ["I wait for the bus.", "I take the bus.", "I drive the bus."], correct: 1 },
+            { q: "Translate 'Ich nehme das Flugzeug.'", options: ["I take the airplane.", "I fly an airplane.", "I want an airplane."], correct: 0 }
+
+        ];
+
+        let quizIndex = 0;
+
+        function loadQuiz() {
+            let q = quizData[quizIndex];
+            document.getElementById("quiz-question").innerText = q.q;
+
+            let optionsDiv = document.getElementById("quiz-options");
+            optionsDiv.innerHTML = "";
+
+            q.options.forEach((opt, i) => {
+                let btn = document.createElement("button");
+                btn.innerText = opt;
+                btn.onclick = () => checkQuiz(i);
+                optionsDiv.appendChild(btn);
+            });
+
+            document.getElementById("quiz-feedback").innerText = "";
+        }
+
+        function checkQuiz(i) {
+            let q = quizData[quizIndex];
+            if (i === q.correct) {
+                document.getElementById("quiz-feedback").innerHTML = "✅ Correct!";
+            } else {
+                document.getElementById("quiz-feedback").innerHTML =
+                    "❌ Wrong! Correct answer: " + q.options[q.correct];
+            }
+        }
+
+        function nextQuiz() {
+            if (quizIndex < quizData.length - 1) {
+                quizIndex++;
+                loadQuiz();
+            }
+        }
+
+        function prevQuiz() {
+            if (quizIndex > 0) {
+                quizIndex--;
+                loadQuiz();
+            }
+        }
+
+        // Load the first question
+        loadQuiz();
+
+    </script>
+</body>
+
+</html>
